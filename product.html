@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WROGN</title>
+  </head>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Roboto", Helvetica, Arial, sans-serif;
+      margin: 0;
+      box-sizing: border-box;
+      padding: 0;
+    }
+    .offer-bar {
+      width: 100%;
+      overflow: hidden;
+      background: black;
+      padding: 5px 0;
+      box-sizing: border-box;
+    }
+
+    .offer-text {
+      display: inline-block;
+      white-space: nowrap;
+      animation: scroll 20s linear infinite;
+      color: white;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* From Uiverse.io by satyamchaudharydev */
+    button {
+      --primary-color: #645bff;
+      --secondary-color: #fff;
+      --hover-color: #111;
+      --arrow-width: 10px;
+      --arrow-stroke: 2px;
+      box-sizing: border-box;
+      border: 0;
+      border-radius: 20px;
+      padding: 3px 5px 3px 5px;
+      color: var(--secondary-color);
+      background: var(--primary-color);
+      display: flex;
+      transition: 0.2s background;
+      align-items: center;
+      gap: 0.6em;
+      font-weight: bold;
+    }
+
+    button .arrow-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button .arrow {
+      margin-top: 1px;
+      width: var(--arrow-width);
+      background: var(--primary-color);
+      height: var(--arrow-stroke);
+      position: relative;
+      transition: 0.2s;
+    }
+
+    button .arrow::before {
+      content: "";
+      box-sizing: border-box;
+      position: absolute;
+      border: solid var(--secondary-color);
+      border-width: 0 var(--arrow-stroke) var(--arrow-stroke) 0;
+      display: inline-block;
+      top: -3px;
+      right: 3px;
+      transition: 0.2s;
+      padding: 3px;
+      transform: rotate(-45deg);
+    }
+
+    button:hover {
+      background-color: var(--hover-color);
+    }
+
+    button:hover .arrow {
+      background: var(--secondary-color);
+    }
+
+    button:hover .arrow:before {
+      right: 0;
+    }
+
+    .footer-section {
+      background: black;
+      padding: 60px 0;
+    }
+
+    .footer-section h5 {
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-section ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+    }
+
+    .footer-section ul li a:hover {
+      color: rgb(138, 135, 135);
+    }
+
+    .social-icons i {
+      font-size: 20px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .social-icons i:hover {
+      color: #fd5a00;
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .button {
+        font-size: 11px;
+        padding: 0.5rem 1rem;
+      }
+
+      .button__icon-wrapper {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    @media (max-width: 480px) {
+      .button {
+        font-size: 11px;
+        padding: 0.4rem 0.7rem;
+      }
+
+      .button__icon-wrapper {
+        width: 11px;
+        height: 11px;
+      }
+    }
+
+    .product-heading {
+      color: #4f3267;
+      font-weight: 600;
+    }
+
+    .product-card {
+      border: none;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow:
+        rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+        rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .price {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-right: 8px;
+    }
+
+    .new-price {
+      color: red;
+      font-weight: bold;
+    }
+
+    select {
+      margin-bottom: 8px;
+    }
+
+    .btn-dark {
+      width: 100%;
+    }
+  </style>
+
+  <body>
+    <!-- offer card -->
+    <div class="offer-bar">
+      <div class="offer-text">
+        EOSS LIVE || UPTO 50% OFF &nbsp;&nbsp;&nbsp;&nbsp; EOSS LIVE || UPTO 50%
+        OFF &nbsp;&nbsp;&nbsp;&nbsp; EOSS LIVE || UPTO 50% OFF
+        &nbsp;&nbsp;&nbsp;&nbsp;
+      </div>
+    </div>
+    <!-- nav section -->
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">WROGN</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Products</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" aria-disabled="true">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" aria-disabled="true"
+                ><button>
+                  Sign up
+                  <div class="arrow-wrapper">
+                    <div class="arrow"></div>
+                  </div></button
+              ></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" aria-disabled="true"
+                ><i class="bi bi-cart3 cart-icon" style="font-size: 20px"></i
+              ></a>
+            </li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input
+              class="form-control me-2"
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+            />
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <section class="products py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="product-heading" data-aos="fade-right">TOP PICKS</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img1.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Solid Linen Blend Shirt | White</h6>
+
+                <p class="price">
+                  <span class="old-price">₹1999</span>
+                  <span class="new-price">₹999</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Grey</option>
+                  <option>Black</option>
+                  <option>Blue</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img2.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">
+                  Puff Print Oversized T-Shirt | Maroon
+                </h6>
+
+                <p class="price">
+                  <span class="old-price">₹2499</span>
+                  <span class="new-price">₹1299</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Grey</option>
+                  <option>Black</option>
+                  <option>White</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img-3.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">
+                  Casual Heavy Fade Slim Fit Jeans | Blue
+                </h6>
+
+                <p class="price">
+                  <span class="old-price">₹3999</span>
+                  <span class="new-price">₹2499</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Grey</option>
+                  <option>Blue</option>
+                  <option>Black</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img4-4.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Collar Polo T-Shirt | Khaki</h6>
+
+                <p class="price">
+                  <span class="old-price">₹2999</span>
+                  <span class="new-price">₹1799</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Beige</option>
+                  <option>Brown</option>
+                  <option>Black</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img-5.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Bandana Printed T-Shirt | Black</h6>
+
+                <p class="price">
+                  <span class="old-price">₹1999</span>
+                  <span class="new-price">₹1199</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Blue</option>
+                  <option>Grey</option>
+                  <option>Black</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img-6.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Awkward Vibes Printed T-Shirt</h6>
+
+                <p class="price">
+                  <span class="old-price">₹2799</span>
+                  <span class="new-price">₹1599</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Grey</option>
+                  <option>Black</option>
+                  <option>Blue</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img-7.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Classic Printed T-Shirt | Light Blue</h6>
+
+                <p class="price">
+                  <span class="old-price">₹3599</span>
+                  <span class="new-price">₹1999</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Grey</option>
+                  <option>Blue</option>
+                  <option>Black</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img-8.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Casual Men Oversized Fit | Green</h6>
+
+                <p class="price">
+                  <span class="old-price">₹3199</span>
+                  <span class="new-price">₹1899</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Beige</option>
+                  <option>Black</option>
+                  <option>Grey</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img-9.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Casual Regular Fit Shacket | Black</h6>
+
+                <p class="price">
+                  <span class="old-price">₹2899</span>
+                  <span class="new-price">₹1699</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>White</option>
+                  <option>Grey</option>
+                  <option>Blue</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card product-card" data-aos="zoom-in">
+              <img src="Assests/images/img-10.png" class="card-img-top" />
+
+              <div class="card-body text-center">
+                <h6 class="card-title">Casual Slim Fit Jeans | Black</h6>
+
+                <p class="price">
+                  <span class="old-price">₹2999</span>
+                  <span class="new-price">₹1799</span>
+                </p>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Color</option>
+                  <option>Grey</option>
+                  <option>Black</option>
+                  <option>Blue</option>
+                </select>
+
+                <select class="form-select form-select-sm">
+                  <option>Select Size</option>
+                  <option>S</option>
+                  <option>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                </select>
+
+                <button class="btn btn-dark">ADD TO BAG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <img
+      src="Assests/images/Frame_1261154808.jpg"
+      class="img-fluid"
+      alt="services"
+    />
+    <footer class="footer-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <p class="mt-3" style="color: #fff">
+              WROGN is a premium fashion brand bringing bold style and modern
+              streetwear for the new generation.
+            </p>
+
+            <div class="social-icons mt-3" style="color: #ebebeb">
+              <i class="bi bi-facebook"></i>
+              <i class="bi bi-instagram"></i>
+              <i class="bi bi-twitter-x"></i>
+              <i class="bi bi-youtube"></i>
+            </div>
+
+            <p class="copyright mt-3">© 2026 WROGN. All Rights Reserved</p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 style="color: #fff">Shop</h5>
+            <ul>
+              <li><a href="#">T-Shirts</a></li>
+              <li><a href="#">Shirts</a></li>
+              <li><a href="#">Jeans</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 style="color: #fff">Company</h5>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Stores</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 style="color: #fff">Support</h5>
+            <ul>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Return Policy</a></li>
+              <li><a href="#">Shipping Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>
